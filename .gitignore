@@ -30,3 +30,7 @@
 *.exe
 *.out
 *.app
+
+# host tests
+build/
+__pycache__/
