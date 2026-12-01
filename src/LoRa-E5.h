@@ -24,8 +24,8 @@
   THE SOFTWARE.1  USA
 */
 
-#ifndef _LORA-E5_H_
-#define _LORA-E5_H_
+#ifndef _LORA_E5_H_
+#define _LORA_E5_H_
 /*COMMAND LIST AND EXAMPLES*/
 //https://files.seeedstudio.com/products/317990687/res/LoRa-E5%20AT%20Command%20Specification_V1.0%20.pdf
 /*--------------PRINT TIME --------------------------**/
