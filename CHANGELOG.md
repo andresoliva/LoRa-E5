@@ -6,14 +6,14 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html):
 bug fixes bump the patch number, backward-compatible API changes the minor number.
 
 ## [Unreleased]
-- Invalid header guard name, which produced two preprocessor warnings in every
-  build that included `LoRa-E5.h`. (#38)
 
 ### Fixed
 - `setFrequencyBand()` sent the wrong band name for 10 of the 14 bands
   (for example AU915 sent "AS923") and read past the end of its name table
   for `UNDEF`. The table now matches `_physical_type_t`, with a compile-time
   check. (#11, first reported in #1)
+- Invalid header guard name, which produced two preprocessor warnings in every
+  build that included `LoRa-E5.h`. (#38)
 
 ### Added
 - Host test harness: the library builds on a PC against an Arduino stub and an
