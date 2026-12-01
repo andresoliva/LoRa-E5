@@ -1,0 +1,49 @@
+# Changelog
+
+All notable changes to this library are documented here.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html):
+bug fixes bump the patch number, backward-compatible API changes the minor number.
+
+## [Unreleased]
+
+### Fixed
+- `setFrequencyBand()` sent the wrong band name for 10 of the 14 bands
+  (for example AU915 sent "AS923") and read past the end of its name table
+  for `UNDEF`. The table now matches `_physical_type_t`, with a compile-time
+  check. (#11, first reported in #1)
+
+### Added
+- Host test harness: the library builds on a PC against an Arduino stub and an
+  in-process Wio-E5 simulator, with Unity tests (`make test`). (#7)
+- Python Wio-E5 simulator for running the examples on a real board without the
+  radio module (`tools/wioe5_sim`). (#7)
+- Continuous integration: host tests with sanitizers, simulator self-test,
+  cppcheck, example builds for XIAO ESP32S3 and Nano 33 BLE, arduino-lint. (#8)
+
+## [1.1.3] - 2023-09-04
+
+### Changed
+- Low-power auto mode now turns the UART off and on around each command,
+  saving about 300 µA.
+
+### Added
+- Tested support for the XIAO ESP32S3.
+
+## [1.1.1] - 2023-08-29
+
+### Added
+- Support for the XIAO ESP32S3.
+- Spreading-factor sweep example.
+
+### Fixed
+- Setting the device class.
+
+## [1.1.0] - 2023-08-04
+
+First stable release.
+
+[Unreleased]: https://github.com/andresoliva/LoRa-E5/compare/V1.1.3...develop
+[1.1.3]: https://github.com/andresoliva/LoRa-E5/compare/V1.1.1...V1.1.3
+[1.1.1]: https://github.com/andresoliva/LoRa-E5/compare/v1.1.0...V1.1.1
+[1.1.0]: https://github.com/andresoliva/LoRa-E5/releases/tag/v1.1.0
