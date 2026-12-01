@@ -451,7 +451,7 @@ void WioE5Sim::handle(const std::string &cmd, const std::string &arg, bool has_a
     if (cmd == "POWER" || cmd == "PORT") {
         int &v = (cmd == "POWER") ? power_ : port_;
         if (has_arg) {
-            if (arg.empty() || !isdigit((unsigned char)arg[0]) && arg[0] != '-') { reply(tag + "ERROR(-1)"); return; }
+            if (arg.empty() || (!isdigit((unsigned char)arg[0]) && arg[0] != '-')) { reply(tag + "ERROR(-1)"); return; }
             int n = atoi(arg.c_str());
             if (cmd == "PORT" && (n < 1 || n > 223)) { reply(tag + "ERROR(-1)"); return; }
             if (cmd == "POWER" && (n < -1 || n > 22)) { reply(tag + "ERROR(-1)"); return; }
