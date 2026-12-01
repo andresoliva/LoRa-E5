@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Wio-E5 AT command specification
+    url: https://files.seeedstudio.com/products/317990687/res/LoRa-E5%20AT%20Command%20Specification_V1.0%20.pdf
+    about: Check the module's AT commands and responses here first.
