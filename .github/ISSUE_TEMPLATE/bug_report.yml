@@ -1,0 +1,38 @@
+name: Bug report
+description: Something in the library does not work as documented
+labels: ["type:bug"]
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Location
+      description: File, function and line(s), if you know them
+      placeholder: src/LoRa-E5.cpp, setFrequencyBand(), l.410
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+      description: Include compiler errors or the AT commands and module responses you saw
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: Minimal sketch or steps, board, frequency band, library version
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Impact
+      options:
+        - "Crash, hang or memory corruption"
+        - "Wrong result or wrong command sent"
+        - "Minor or cosmetic"
