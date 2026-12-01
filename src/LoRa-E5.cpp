@@ -35,10 +35,11 @@
     //#define SerialLoRa_native Serial    //M5Stack ESP32 Camera Module Development Board
      HardwareSerial SerialLoRa(0);    //M5Stack ESP32 Camera Module Development Board
   #endif  
-const char *physTypeStr[10] = {"EU434",        "EU868", "US915", "US915HYBRID",
-                               "AU915",        "AS923", "CN470", "KR920",
-                               "CN470PREQUEL", "STE920"};
-
+const char *physTypeStr[] = { "EU434", "EU868", "US915", "US915HYBRID","US915OLD",
+                              "AU915",  "AS923", "CN470","CN779", "KR920",
+                              "CN470PREQUEL", "STE920",  "IN865", "RU864" };
+static_assert(sizeof(physTypeStr) / sizeof(physTypeStr[0]) == UNDEF,
+              "physTypeStr must have one name per _physical_type_t value");
 LoRaE5Class::LoRaE5Class(void) {
     lowpower_auto=false; /*LowPower Autoonmode disabled by defaukt*/
     adaptative_DR=true; /*Adatpative data rate. is true by default in the module*/
@@ -406,7 +407,7 @@ unsigned int LoRaE5Class::setFrequencyBand(_physical_type_t physicalType){
     unsigned int time_cmd=0;
     cmd[0]='\0';//reset the string position
     cmd_resp_ack[0]='\0';//reset the string position
-	if (physicalType>UNINIT){
+	if ((physicalType>UNINIT)&&(physicalType<UNDEF)){
        sprintf(cmd, "AT+DR= %s\r\n", physTypeStr[physicalType]);
        sprintf(cmd_resp_ack, "%s", physTypeStr[physicalType]);
 	   time_cmd=at_send_check_response(cmd,cmd_resp_ack,2*DEFAULT_TIMEWAIT,NULL);
