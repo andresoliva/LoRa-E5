@@ -55,10 +55,13 @@ $(BUILD)/unity.o: $(UNITY_DIR)/src/unity.c
 	$(CC) $(CFLAGS) -c $< -o $@
 
 lint:
-	cppcheck --enable=warning,style,portability --inline-suppr --error-exitcode=1 \
-	  --suppress=missingIncludeSystem --suppress="*:test/stubs/*" -Itest/stubs src/
-	@if grep -nE '=\+[A-Za-z_(]' src/*.cpp src/*.h; then \
-	  echo "error: '=+' found (did you mean '+=' ?)"; exit 1; fi
+	@status=0; \
+	cppcheck --enable=warning,style,portability --check-level=exhaustive --inline-suppr \
+	  --error-exitcode=1 --suppress=missingIncludeSystem --suppress="*:test/stubs/*" \
+	  -Itest/stubs src/ || status=1; \
+	if grep -nE '=\+[A-Za-z_(]' src/*.cpp src/*.h; then \
+	  echo "error: '=+' found (did you mean '+=' ?)"; status=1; fi; \
+	exit $$status
 
 clean:
 	rm -rf $(BUILD)
