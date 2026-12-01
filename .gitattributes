@@ -1,0 +1,12 @@
+# Line endings: let Git normalise text files, but pin the ones whose shell cares.
+* text=auto
+Makefile   text eol=lf
+*.mk       text eol=lf
+*.sh       text eol=lf
+*.py       text eol=lf
+*.yml      text eol=lf
+*.ps1      text eol=crlf
+*.bundle   binary
+*.png      binary
+*.jpg      binary
+*.pdf      binary
