@@ -16,7 +16,10 @@ bug fixes bump the patch number, backward-compatible API changes the minor numbe
   build that included `LoRa-E5.h`. (#38)
 - `readBuffer()` used an uninitialised index, cleared 512 bytes of the caller's
   buffer regardless of its size, and did not terminate the string. (#9)
-  
+- A module response longer than 511 bytes (for example UART noise) overflowed
+  the internal receive buffer and corrupted neighbouring fields. Reception now
+  stops when the buffer is full. (#10)
+
 ### Added
 - Host test harness: the library builds on a PC against an Arduino stub and an
   in-process Wio-E5 simulator, with Unity tests (`make test`). (#7)

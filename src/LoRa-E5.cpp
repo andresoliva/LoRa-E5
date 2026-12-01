@@ -170,8 +170,7 @@ unsigned int LoRaE5Class::at_send_check_response(char* p_cmd, char* p_ack, unsig
 	/*init lora SPI if aoutomatic low power is on*/
 	if(lowpower_auto){initSerial(baud_rate_set);}
     /*clean reception buffer after starting with reception:*/
-    strncpy(recv_buf," ",sizeof(recv_buf));//fill the content with white spaces
-    strlcpy(recv_buf," ",1);//Manually indicates end of string
+    recv_buf[0]='\0';
     /*clean the serial port before issuing the command*/
     while (SerialLoRa.available() > 0){ ch = SerialLoRa.read();}//clean the read buffer
     startMillis = millis();//DO NOT MOVE FROM HERE Starts meassuring time BEFORE the command was sended. 
@@ -195,10 +194,11 @@ unsigned int LoRaE5Class::at_send_check_response(char* p_cmd, char* p_ack, unsig
     }                 
     /*Parse the response to the command. Also meassure the time to get the response*/
     while ((millis() - startMillis) < timeout_ms) {
-       if (SerialLoRa.available() > 0){ //check if they are characters to be read 
+       if ((SerialLoRa.available() > 0)){ //check if they are characters to be read 
            //we read one character at time because is the only way to get the ack tx time
             ch = SerialLoRa.read();
             recv_buf[index++] = ch; //add the character
+            recv_buf[index]='\0'; //Add the null termianted char after the new added char
             //begin with times callculation
               /*Reception ACK wait time*/
               if (tx_and_rx_ACK_time==0){
@@ -221,7 +221,9 @@ unsigned int LoRaE5Class::at_send_check_response(char* p_cmd, char* p_ack, unsig
           }
       else{/*If there are no characters to be read, delays 1 ms and tryes to read again*/
            delay(1);
-           }  
+           }
+      if (index>=(int)(sizeof(recv_buf)-1))
+           break; //We exit the read loop if the buffer is full
       }/*End of While parsing loop*/
       if((strstr(AT_NO_ACK, p_ack) != NULL)){ret_val=millis() - startMillis;}//If this mode is selected, do not display     
       #ifdef COMMAND_PRINT_TO_USER
