@@ -139,21 +139,20 @@ void LoRaE5Class::init(uint8_t tx, uint8_t rx) {//for software serial
 }
 
 unsigned int LoRaE5Class::readBuffer(char* buffer, unsigned int length, unsigned int timeout_ms){
-unsigned int index=0;
-if ((buffer==NULL)||(length==0)) //If no pointer is provided or the len is 0
-    return 0;
-buffer[0] = '\0'; //clean reception buffer after starting with reception:
-#ifdef COMMAND_PRINT_TO_USER
- SerialUSB.print("\r\nReading serial buffer");  // Serial.print(p_p_cmd, args);
-#endif
-//starting to read
-delay(timeout_ms);//Sleep for this period until attempting to read
-while ((SerialLoRa.available() > 0) && (index < (length - 1))) {  /* keep 1 byte for null terminated char '\0' */
-    buffer[index++] = (char)SerialLoRa.read();
-}
-  //     }//commented: not used at the moment 
-buffer[index] = '\0';  
-return(index);//return the amount of bytes read    
+    unsigned int index=0;
+    if ((buffer==NULL)||(length==0)) //If no pointer is provided or the len is 0
+        return 0;
+    buffer[0] = '\0'; //clean reception buffer after starting with reception:
+    #ifdef COMMAND_PRINT_TO_USER
+    SerialUSB.print("\r\nReading serial buffer");  // Serial.print(p_p_cmd, args);
+    #endif
+    //starting to read
+    delay(timeout_ms);//Sleep for this period until attempting to read
+    while ((SerialLoRa.available() > 0) && (index < (length - 1))) {  /* keep 1 byte for null terminated char '\0' */
+        buffer[index++] = (char)SerialLoRa.read();  
+    }
+    buffer[index] = '\0';  
+    return(index);//return the amount of bytes read    
 }
 
 /*function used to send command to lora modules*/
