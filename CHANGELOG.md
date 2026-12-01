@@ -14,7 +14,8 @@ bug fixes bump the patch number, backward-compatible API changes the minor numbe
   check. (#11, first reported in #1)
 - Invalid header guard name, which produced two preprocessor warnings in every
   build that included `LoRa-E5.h`. (#38)
-
+- `readBuffer()` used an uninitialised index, cleared 512 bytes of the caller's
+  buffer regardless of its size, and did not terminate the string. (#9)
 ### Added
 - Host test harness: the library builds on a PC against an Arduino stub and an
   in-process Wio-E5 simulator, with Unity tests (`make test`). (#7)
