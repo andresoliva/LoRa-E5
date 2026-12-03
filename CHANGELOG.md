@@ -26,6 +26,9 @@ bug fixes bump the patch number, backward-compatible API changes the minor numbe
   spreading-factor branches assigned SF12. (#15)
 - The band-name table kept its pointer array in RAM; it now lives in flash only
   (56 bytes less RAM on 32-bit boards such as the ESP32). (#49)
+- Command timing stored `millis()` in an `int`: every command timed out once
+  uptime passed 24.8 days on platforms with a 64-bit `unsigned long`, and after
+  32.7 s on MCUs with a 16-bit `int`. (#17)  
 ### Added
 - Host test harness: the library builds on a PC against an Arduino stub and an
   in-process Wio-E5 simulator, with Unity tests (`make test`). (#7)
