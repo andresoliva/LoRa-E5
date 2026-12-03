@@ -22,6 +22,8 @@ bug fixes bump the patch number, backward-compatible API changes the minor numbe
 - `getbitRate()` reported success with a stale bitrate when the module did not
   answer or answered with an error, and crashed on a truncated answer. It now
   returns 0 and leaves the caller's values unchanged. (#12)
+- `getbitRate()` reported SF12's bitrate for every data rate, because all six
+  spreading-factor branches assigned SF12. (#15)
 
 ### Added
 - Host test harness: the library builds on a PC against an Arduino stub and an
