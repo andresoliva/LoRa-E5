@@ -35,7 +35,7 @@
     //#define SerialLoRa_native Serial    //M5Stack ESP32 Camera Module Development Board
      HardwareSerial SerialLoRa(0);    //M5Stack ESP32 Camera Module Development Board
   #endif  
-const char *physTypeStr[] = { "EU434", "EU868", "US915", "US915HYBRID","US915OLD",
+static const char *const physTypeStr[] = { "EU434", "EU868", "US915", "US915HYBRID","US915OLD",
                               "AU915",  "AS923", "CN470","CN779", "KR920",
                               "CN470PREQUEL", "STE920",  "IN865", "RU864" };
 static_assert(sizeof(physTypeStr) / sizeof(physTypeStr[0]) == UNDEF,

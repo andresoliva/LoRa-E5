@@ -24,7 +24,8 @@ bug fixes bump the patch number, backward-compatible API changes the minor numbe
   returns 0 and leaves the caller's values unchanged. (#12)
 - `getbitRate()` reported SF12's bitrate for every data rate, because all six
   spreading-factor branches assigned SF12. (#15)
-
+- The band-name table kept its pointer array in RAM; it now lives in flash only
+  (56 bytes less RAM on 32-bit boards such as the ESP32). (#49)
 ### Added
 - Host test harness: the library builds on a PC against an Arduino stub and an
   in-process Wio-E5 simulator, with Unity tests (`make test`). (#7)
