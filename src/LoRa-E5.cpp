@@ -166,7 +166,7 @@ unsigned int LoRaE5Class::at_send_check_response(char* p_cmd, char* p_ack, unsig
     int i;
     int index = 0;
     int ret_val=0;//init with 0 as default return value
-    int startMillis;
+    unsigned long startMillis;
 	/*init lora SPI if aoutomatic low power is on*/
 	if(lowpower_auto){initSerial(baud_rate_set);}
     /*clean reception buffer after starting with reception:*/
@@ -700,8 +700,8 @@ unsigned int LoRaE5Class::transferPacketWithConfirmed(unsigned char *buffer,
                                      unsigned char length,
 									 _spreading_factor_t SF_init,_spreading_factor_t SF_end,
                                      unsigned int timeout){
-    unsigned int time_ret=0;	
-    unsigned int time_ret_r=millis();	
+    unsigned long time_ret=0;	
+    unsigned long time_ret_r=millis();	
 for (unsigned int i = (unsigned int)SF_init; i < ((unsigned int)SF_end+1); ++i){
 	       #ifdef COMMAND_PRINT_TO_USER
             cmd[0]='\0';//reset the string
@@ -720,7 +720,7 @@ short LoRaE5Class::receivePacket(char *buffer, short length, short *rssi,unsigne
     char *ptr;
     short number = 0;
     unsigned int time_ret;
-    //call to recieve packet during a time window time window
+    //call to recieve packet during a time window 
     readBuffer(recv_buf,sizeof(recv_buf),timeout);
     //parse the packet content
     ptr = strstr(recv_buf, "RSSI ");
