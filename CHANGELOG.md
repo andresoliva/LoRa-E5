@@ -19,6 +19,9 @@ bug fixes bump the patch number, backward-compatible API changes the minor numbe
 - A module response longer than 511 bytes (for example UART noise) overflowed
   the internal receive buffer and corrupted neighbouring fields. Reception now
   stops when the buffer is full. (#10)
+- `getbitRate()` reported success with a stale bitrate when the module did not
+  answer or answered with an error, and crashed on a truncated answer. It now
+  returns 0 and leaves the caller's values unchanged. (#12)
 
 ### Added
 - Host test harness: the library builds on a PC against an Arduino stub and an

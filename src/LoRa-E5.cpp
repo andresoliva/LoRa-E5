@@ -353,8 +353,8 @@ unsigned int LoRaE5Class::getbitRate(unsigned int* pbitRate,float* ptxHead_time)
 	_band_width_t BW=BWX;
 	_spreading_factor_t SF=SFX;
     cmd[0]='\0';//reset the string position
-    cmd_resp_ack[0]='\0';//reset the string position
-    char substr[20];//16 is max size, we use 20 just in case.
+    char substr[20]="";//16 is max size, we use 20 just in case.
+    substr[0]='\0';
     char* pstr;
     /*Send command to get bitRate*/
     sprintf(cmd, "AT+DR\r\n");
@@ -373,29 +373,33 @@ unsigned int LoRaE5Class::getbitRate(unsigned int* pbitRate,float* ptxHead_time)
          }
          else{ substr[4]='\0';}//2 digit data rate:"DR15"
       pstr=strstr(recv_buf, substr);//Searchs for "DR0 " in first time
-      pstr=strstr(pstr+4, substr);//Searchs for "DR0 " into second time
+      if(pstr!= NULL) {pstr=strstr(pstr+4, substr);}//Searchs for "DR0 " into second time
       if(pstr!= NULL){
              strncpy(substr,pstr,sizeof(substr)); //copy "DR0 SF10 BW125K" to buffer  
              substr[sizeof(substr)-1]='\0';//add the end of the string
             }
-        }
-    /*set scale value based on BW*/
-    if(strstr(substr, "BW500")!= NULL){BW=BW500;}
-    if(strstr(substr, "BW250")!= NULL){BW=BW250;}
-    if(strstr(substr, "BW125")!= NULL){BW=BW125;}
-	if(strstr(substr,"50kbps")!= NULL){BW=BW50kbps;}
-    /*Set value of SF*/
-    if(strstr(substr,"SF12")!= NULL){SF=SF12;}
-    if(strstr(substr,"SF11")!= NULL){SF=SF12;}
-    if(strstr(substr,"SF10")!= NULL){SF=SF12;}
-    if(strstr(substr,"SF9")!= NULL){SF=SF12;}
-    if(strstr(substr,"SF8")!= NULL){SF=SF12;}
-    if(strstr(substr,"SF7")!= NULL){SF=SF12;}
-	/*after obtaining the SF and BW, set the bitRate and txHead_time clas variables */  
-	SF_BW_to_bitrate_txhead_time(SF,BW);  
-    /*if pointers were provided, store the values     */
-     if (!(pbitRate==NULL)){*pbitRate=bitRate;}//Stores the value if a pointer was provided
-     if (!(ptxHead_time==NULL)){*ptxHead_time=txHead_time;}//Stores the value if a pointer was provided
+      /*set scale value based on BW*/
+      if(strstr(substr, "BW500")!= NULL){BW=BW500;}
+      if(strstr(substr, "BW250")!= NULL){BW=BW250;}
+      if(strstr(substr, "BW125")!= NULL){BW=BW125;}
+	  if(strstr(substr,"50kbps")!= NULL){BW=BW50kbps;}
+      /*Set value of SF*/
+      if(strstr(substr,"SF12")!= NULL){SF=SF12;}
+      if(strstr(substr,"SF11")!= NULL){SF=SF12;}
+      if(strstr(substr,"SF10")!= NULL){SF=SF12;}
+      if(strstr(substr,"SF9")!= NULL){SF=SF12;}
+      if(strstr(substr,"SF8")!= NULL){SF=SF12;}
+      if(strstr(substr,"SF7")!= NULL){SF=SF12;}
+      //We exit if nothing was found      
+      if ((BW == BWX) || ((SF == SFX) && (BW != BW50kbps))) { return 0; }
+      /*after obtaining the SF and BW, set the bitRate and txHead_time clas variables */  
+	  SF_BW_to_bitrate_txhead_time(SF,BW);  
+      /*if pointers were provided, store the values     */
+      if (!(pbitRate==NULL)){*pbitRate=bitRate;}//Stores the value if a pointer was provided
+      if (!(ptxHead_time==NULL)){*ptxHead_time=txHead_time;}//Stores the value if a pointer was provided
+    }
+    else 
+        time_cmd=0; //Meaning no response was recieved
     /*return the command time*/       
     return time_cmd;
 }
