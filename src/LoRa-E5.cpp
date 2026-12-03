@@ -385,11 +385,11 @@ unsigned int LoRaE5Class::getbitRate(unsigned int* pbitRate,float* ptxHead_time)
 	  if(strstr(substr,"50kbps")!= NULL){BW=BW50kbps;}
       /*Set value of SF*/
       if(strstr(substr,"SF12")!= NULL){SF=SF12;}
-      if(strstr(substr,"SF11")!= NULL){SF=SF12;}
-      if(strstr(substr,"SF10")!= NULL){SF=SF12;}
-      if(strstr(substr,"SF9")!= NULL){SF=SF12;}
-      if(strstr(substr,"SF8")!= NULL){SF=SF12;}
-      if(strstr(substr,"SF7")!= NULL){SF=SF12;}
+      if(strstr(substr,"SF11")!= NULL){SF=SF11;}
+      if(strstr(substr,"SF10")!= NULL){SF=SF10;}
+      if(strstr(substr,"SF9")!= NULL){SF=SF9;}
+      if(strstr(substr,"SF8")!= NULL){SF=SF8;}
+      if(strstr(substr,"SF7")!= NULL){SF=SF7;}
       //We exit if nothing was found      
       if ((BW == BWX) || ((SF == SFX) && (BW != BW50kbps))) { return 0; }
       /*after obtaining the SF and BW, set the bitRate and txHead_time clas variables */  
