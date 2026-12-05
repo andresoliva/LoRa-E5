@@ -616,17 +616,24 @@ unsigned int LoRaE5Class::setChannel(unsigned char channel, float frequency,
     return time_cmd;
 }
 
+/**
+ * @brief  Sends a text uplink without confirmation (AT+MSG).
+ * @param[in]  buffer   Null-terminated text to send.
+ * @param[in]  timeout  Maximum wait for "Done", in milliseconds.
+ * @return Command time in ms, or 0 if the text does not fit in the command
+ *         buffer (nothing is sent) or the module did not answer "Done".
+ * @pre    init() succeeded; joined (OTAA) or in ABP mode.
+ * @context Task only (blocks; never call from an ISR).
+ * @shared  Writes cmd and recv_buf (members of LoRaE5Class); not reentrant.
+ */
 unsigned int LoRaE5Class::transferPacket(char *buffer, unsigned int timeout) {
-    unsigned char length = strlen(buffer);
-    int i;
     unsigned int time_ret;
     #ifdef COMMAND_PRINT_TO_USER
-     cmd[0]='\0';//reset the string
-     sprintf(cmd,"\r\nSending %i characters to a LoRa Gateway",(int)length);
+    (void)snprintf(cmd, sizeof(cmd), "\r\nSending %u characters to a LoRa Gateway", (unsigned int)strlen(buffer));
      SerialUSB.print(cmd);
     #endif
-    cmd[0]='\0';//reset the string
-    sprintf(cmd,"AT+MSG=\"%s\"\r\n",buffer);
+    const int n = snprintf(cmd, sizeof(cmd), "AT+MSG=\"%s\"\r\n", buffer);
+    if ((n < 0) || ((size_t)n >= sizeof(cmd))) { return 0U; }  /*If does not fit-> reject, never truncate */
     time_ret=at_send_check_response(cmd,"Done",timeout,NULL);
     return time_ret;
 }
@@ -648,18 +655,25 @@ unsigned int LoRaE5Class::transferPacket(unsigned char *buffer, unsigned char le
     return time_ret;
 }
 
+/**
+ * @brief  Sends a text uplink and waits for the network's ACK (AT+CMSG).
+ * @param[in]  buffer   Null-terminated text to send.
+ * @param[in]  timeout  Maximum wait for "Wait ACK", in milliseconds.
+ * @return Command time in ms, or 0 if the text does not fit in the command
+ *         buffer (nothing is sent) or the module did not answer "Wait ACK".
+ * @pre    init() succeeded; joined (OTAA) or in ABP mode.
+ * @context Task only (blocks; never call from an ISR).
+ * @shared  Writes cmd and recv_buf (members of LoRaE5Class); not reentrant.
+ */
 unsigned int LoRaE5Class::transferPacketWithConfirmed(char *buffer,
                                                unsigned int timeout) {
-    unsigned char length = strlen(buffer);
-    int i;
     unsigned int time_ret;
     #ifdef COMMAND_PRINT_TO_USER
-     cmd[0]='\0';//reset the string
-     sprintf(cmd,"\r\nSending %i characters to a LoRa Gateway and waits for ACK",(int)length);
+     (void)snprintf(cmd, sizeof(cmd), "\r\nSending %u characters to a LoRa Gateway and waits for ACK",(unsigned int)strlen(buffer));
      SerialUSB.print(cmd);
     #endif
-    cmd[0]='\0';//reset the string
-    sprintf(cmd,"AT+CMSG=\"%s\"\r\n",buffer);
+    const int n = snprintf(cmd, sizeof(cmd), "AT+CMSG=\"%s\"\r\n", buffer);
+    if ((n < 0) || ((size_t)n >= sizeof(cmd))) { return 0U; }  /*If does not fit-> reject, never truncate */
     time_ret=at_send_check_response(cmd,"Wait ACK",timeout,NULL);
 	/*wait to Open reception Window*/
 	time_ret=+RXWIN1_DELAY;
@@ -798,18 +812,25 @@ short LoRaE5Class::receivePacket(char *buffer, short length, short *rssi,unsigne
     return number;
 }
 
+/**
+ * @brief   Sends a text uplink in LoRaWAN proprietary frame format (AT+PMSG).
+ * @param[in]  buffer   Null-terminated text to send.
+ * @param[in]  timeout  Maximum wait for "Done", in milliseconds.
+ * @return Command time in ms, or 0 if the text does not fit in the command
+ *         buffer (nothing is sent) or the module did not answer "Done".
+ * @pre    init() succeeded; joined (OTAA) or in ABP mode.
+ * @context Task only (blocks; never call from an ISR).
+ * @shared  Writes cmd and recv_buf (members of LoRaE5Class); not reentrant.
+ */
 unsigned int LoRaE5Class::transferProprietaryPacket(char *buffer,
                                              unsigned int timeout) {
-    unsigned char length = strlen(buffer);
-    int i;
     unsigned int time_ret;
     #ifdef COMMAND_PRINT_TO_USER
-     cmd[0]='\0';//reset the string
-     sprintf(cmd,"\r\nSending %i characters in LoRaWAN proprietary frames format to a LoRa Gateway",(int)length);
+    (void)snprintf(cmd, sizeof(cmd), "\r\nSending %u characters in LoRaWAN proprietary frames format to a LoRa Gateway", (unsigned int)strlen(buffer));
      SerialUSB.print(cmd);
     #endif
-    cmd[0]='\0';//reset the string
-    sprintf(cmd,"AT+PMSG=\"%s\"\r\n",buffer);
+    const int n = snprintf(cmd, sizeof(cmd), "AT+PMSG=\"%s\"\r\n", buffer);
+    if ((n < 0) || ((size_t)n >= sizeof(cmd))) { return 0U; }  /* does not fit: reject, never truncate */
     time_ret=at_send_check_response(cmd,"Done",timeout,NULL);
     return time_ret; 
 }

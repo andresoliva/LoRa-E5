@@ -454,14 +454,6 @@ unsigned int setFrequencyBand(_physical_type_t physicalType);
     unsigned int setChannel(unsigned char channel, float frequency,
                     _data_rate_t dataRataMin, _data_rate_t dataRataMax);
 
-    /**
-     *  \brief Transfer the data
-     *
-     *  \param [in] *buffer The transfer data cache
-     *  \param [in] timeout The over time of transfer
-     *
-     *  \return Return bool. Ture : transfer done, false : transfer failed
-     */
     unsigned int transferPacket(char *buffer, unsigned int timeout = DEFAULT_TIMEOUT);
     /**
      *  \brief Transfer the data
@@ -474,14 +466,7 @@ unsigned int setFrequencyBand(_physical_type_t physicalType);
      */
     unsigned int transferPacket(unsigned char *buffer, unsigned char length,
                         unsigned int timeout = DEFAULT_TIMEOUT);
-    /**
-     *  \brief Transfer the packet data
-     *
-     *  \param [in] *buffer The transfer data cache
-     *  \param [in] timeout The over time of transfer
-     *
-     *  \return Return bool. Ture : Confirmed ACK, false : Confirmed NOT ACK
-     */
+
     unsigned int transferPacketWithConfirmed(char *buffer,
                                      unsigned int timeout = DEFAULT_TIMEOUT);
     /**
@@ -520,14 +505,6 @@ unsigned int setFrequencyBand(_physical_type_t physicalType);
      */
     short receivePacket(char *buffer, short length, short *rssi,unsigned int timeout);
 
-    /**
-     *  \brief Transfer the proprietary data
-     *
-     *  \param [in] *buffer The transfer data cache
-     *  \param [in] timeout The over time of transfer
-     *
-     *  \return Return bool. Ture : transfer done, false : transfer failed
-     */
     unsigned int transferProprietaryPacket(char *buffer,
                                    unsigned int timeout = DEFAULT_TIMEOUT);
     /**
