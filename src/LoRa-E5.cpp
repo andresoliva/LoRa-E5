@@ -557,15 +557,11 @@ unsigned int LoRaE5Class::setAdaptiveDataRate(bool command) {
 }
 
 unsigned int LoRaE5Class::getChannel(void) {
-    unsigned int time_cmd=0;
-    cmd_resp_ack[0]='\0';
-    cmd[0]='\0';//reset the string position
-    sprintf(cmd,"AT+CH\r\n");
-    sprintf(cmd_resp_ack, "+ADR: ON");
-    time_cmd=at_send_check_response(cmd,"+CH:",DEFAULT_TIMEWAIT,NULL);// returns 0 if the command was not ACK by Gateway.
-    time_cmd=+at_send_check_response(cmd,cmd_resp_ack,DEFAULT_TIMEWAIT,NULL);// returns 0 if the command was not ACK by Gateway.
-    return(time_cmd);
+    (void)snprintf(cmd, sizeof(cmd), "AT+CH\r\n");
+    /* Deviation (Phase 5, const-correctness): at_send_check_response() takes char*, so the literal "+CH:" is passed as non-const. */
+    return at_send_check_response(cmd, (char *)"+CH:", DEFAULT_TIMEWAIT, NULL);
 }
+
 unsigned int LoRaE5Class::setChannel(unsigned char channel) {
     unsigned int time_cmd=0;
     cmd_resp_ack[0]='\0';

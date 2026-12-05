@@ -404,7 +404,14 @@ unsigned int setFrequencyBand(_physical_type_t physicalType);
      */
     unsigned int setPort(unsigned char port);
 
-    /*check what channel is the supported by the system*/
+    /**
+     * @brief  Queries the module for its channel configuration (AT+CH).
+     * @return Command time in ms, or 0 if the module did not answer with "+CH:"
+     *         within DEFAULT_TIMEWAIT.
+     * @pre    init() succeeded.
+     * @context Task only (blocks; never call from an ISR).
+     * @shared  Writes cmd and recv_buf (members of LoRaE5Class); not reentrant.
+     */
     unsigned int getChannel(void);
         /**
      *  \brief Set the channel parameter
