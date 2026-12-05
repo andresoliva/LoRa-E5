@@ -31,6 +31,10 @@ bug fixes bump the patch number, backward-compatible API changes the minor numbe
   32.7 s on MCUs with a 16-bit `int`. (#17)  
 - `getChannel()` always reported failure: it sent the query twice and checked
   the second answer for "+ADR: ON". It now sends it once and checks for "+CH:". (#16)
+- The text versions of `transferPacket()`, `transferPacketWithConfirmed()` and
+  `transferProprietaryPacket()` wrote past the command buffer for messages
+  longer than about 540 characters. Such messages are now rejected (return 0)
+  without sending anything. (#13)
 
 ### Added
 - Host test harness: the library builds on a PC against an Arduino stub and an
