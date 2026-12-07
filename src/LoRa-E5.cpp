@@ -1152,8 +1152,7 @@ short LoRaE5Class::receivePacketP2PMode(unsigned char *buffer, short length,
     unsigned int time_ret=0;
     char ch;
     //clean reception buffer after starting with reception:
-    strncpy(recv_buf," ",sizeof(recv_buf));//fill the content with white spaces
-    strlcpy(recv_buf," ",1);//Manually indicates end of string
+    recv_buf[0] = '\0';
     /*clean the serial port before issuing the command*/
     while (SerialLoRa.available() > 0){ ch = SerialLoRa.read();}//clean the read buffer
     /*parse the content of the rx message to get information*/

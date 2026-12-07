@@ -42,6 +42,9 @@ bug fixes bump the patch number, backward-compatible API changes the minor numbe
 - `setSpreadFactor()` compared the spreading factor with `NULL` to select
   EU868 DR7 (FSK); it now compares with `SFX`. No change in behaviour; removes
   a compiler warning. (#18)
+- `receivePacketP2PMode()` cleared its receive buffer with a `strncpy` and a
+  `strlcpy` that did not do what their comments said; it now writes a single
+  terminator. No change in behaviour. (#19)
 
 ### Added
 - Host test harness: the library builds on a PC against an Arduino stub and an
