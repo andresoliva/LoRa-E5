@@ -39,6 +39,9 @@ bug fixes bump the patch number, backward-compatible API changes the minor numbe
   `transferPacketWithConfirmed()`, `initP2PMode()` and others) returned only the
   last command's time, because of `=+` typos instead of `+=`. They now return
   the total. (#14)
+- `setSpreadFactor()` compared the spreading factor with `NULL` to select
+  EU868 DR7 (FSK); it now compares with `SFX`. No change in behaviour; removes
+  a compiler warning. (#18)
 
 ### Added
 - Host test harness: the library builds on a PC against an Arduino stub and an

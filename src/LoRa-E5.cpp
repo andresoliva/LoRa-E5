@@ -476,7 +476,7 @@ if ((physicalType==EU868)or(physicalType==CN779)or
    if (((SF==SF8))and(BW==BW125)){DR=DR4;}
    if (((SF==SF7))and(BW==BW125)){DR=DR5;}
    if (((SF==SF7))and(BW==BW250)){DR=DR6;}
-   if (((SF==NULL))and(BW==BW50kbps)){DR=DR7;}      
+   if (((SF==SFX))and(BW==BW50kbps)){DR=DR7;} 
    }
  if ((physicalType==US915)or(physicalType==US915HYBRID)or
      (physicalType==AU915)or(physicalType==US915OLD)){
