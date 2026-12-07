@@ -268,17 +268,17 @@ unsigned int LoRaE5Class::setId(char *DevAddr, char *DevEUI, char *AppEUI) {
     if (DevAddr) {
         memset(cmd, 0, 64);
         sprintf(cmd, "AT+ID=DevAddr,\"%s\"\r\n", DevAddr);
-        time_cmd=+at_send_check_response(cmd,AT_NO_ACK,DEFAULT_TIMEWAIT*2,NULL);
+        time_cmd+=at_send_check_response(cmd,AT_NO_ACK,DEFAULT_TIMEWAIT*2,NULL);
     }
     if (DevEUI) {
         memset(cmd, 0, 64);
         sprintf(cmd, "AT+ID=DevEui,\"%s\"\r\n", DevEUI);
-        time_cmd=+at_send_check_response(cmd,AT_NO_ACK,DEFAULT_TIMEWAIT*2,NULL);
+        time_cmd+=at_send_check_response(cmd,AT_NO_ACK,DEFAULT_TIMEWAIT*2,NULL);
     }
     if (AppEUI) {
         memset(cmd, 0, 64);
         sprintf(cmd, "AT+ID=AppEui,\"%s\"\r\n", AppEUI);
-        time_cmd=+at_send_check_response(cmd,AT_NO_ACK,DEFAULT_TIMEWAIT*2,NULL);
+        time_cmd+=at_send_check_response(cmd,AT_NO_ACK,DEFAULT_TIMEWAIT*2,NULL);
     }
     return(time_cmd);
 }
@@ -295,19 +295,19 @@ unsigned int LoRaE5Class::setKey(char *NwkSKey, char *AppSKey, char *AppKey) {
     if (NwkSKey) {
         sprintf(cmd, "AT+KEY=NWKSKEY,\"%s\"\r\n", NwkSKey);
 		sprintf(cmd_resp_ack,"%s", NwkSKey);
-        time_cmd=+at_send_check_response(cmd,cmd_resp_ack,DEFAULT_TIMEWAIT*2,NULL);
+        time_cmd+=at_send_check_response(cmd,cmd_resp_ack,DEFAULT_TIMEWAIT*2,NULL);
     }
 
     if (AppSKey) {
         sprintf(cmd, "AT+KEY=APPSKEY,\"%s\"\r\n", AppSKey);
 		sprintf(cmd_resp_ack,"%s", AppSKey);
-        time_cmd=+at_send_check_response(cmd,cmd_resp_ack,DEFAULT_TIMEWAIT*2,NULL);
+        time_cmd+=at_send_check_response(cmd,cmd_resp_ack,DEFAULT_TIMEWAIT*2,NULL);
     }
 
     if (AppKey) {
         sprintf(cmd, "AT+KEY= APPKEY,\"%s\"\r\n", AppKey);
 	    sprintf(cmd_resp_ack,"%s", AppKey);
-        time_cmd=+at_send_check_response(cmd,cmd_resp_ack,DEFAULT_TIMEWAIT*2,NULL);
+        time_cmd+=at_send_check_response(cmd,cmd_resp_ack,DEFAULT_TIMEWAIT*2,NULL);
     }
     return(time_cmd);
 }
@@ -358,7 +358,7 @@ unsigned int LoRaE5Class::getbitRate(unsigned int* pbitRate,float* ptxHead_time)
     char* pstr;
     /*Send command to get bitRate*/
     sprintf(cmd, "AT+DR\r\n");
-    time_cmd=+at_send_check_response(cmd,AT_NO_ACK,DEFAULT_TIMEWAIT,NULL);
+    time_cmd+=at_send_check_response(cmd,AT_NO_ACK,DEFAULT_TIMEWAIT,NULL);
     /*Example of expected response to be contained in recv_buf
     +DR: DR0 (ADR DR3)
     +DR: US915 DR3 SF7 BW125K  //adaptative data rate
@@ -442,11 +442,11 @@ unsigned int LoRaE5Class::setDataRate(_data_rate_t dataRate,
         return 0;
     }
     // set frequency band first if was no set. If you change the frequency band, a rejoin will be requested to send messages in OOTA mode
-	if (freq_band==0){time_cmd=+setFrequencyBand(physicalType); }
+	if (freq_band==0){time_cmd+=setFrequencyBand(physicalType); }
     // then set data rate
     cmd[0]='\0';//reset the string position
     sprintf(cmd, "AT+DR=%d\r\n", dataRate);
-    time_cmd=+at_send_check_response(cmd,AT_NO_ACK,DEFAULT_TIMEWAIT,NULL);
+    time_cmd+=at_send_check_response(cmd,AT_NO_ACK,DEFAULT_TIMEWAIT,NULL);
 
     return time_cmd;
 }
@@ -454,7 +454,7 @@ unsigned int LoRaE5Class::setSpreadFactor(_spreading_factor_t SF, _band_width_t 
 _data_rate_t DR=DRNONE; /*To ensure you are setting a supported DR*/
 unsigned int time_cmd=0;
      // set frequency band first if was no set. If you change the frequency band, a rejoin will be requested to send messages in OOTA mode
-	if (freq_band==0){time_cmd=+setFrequencyBand(physicalType); }
+	if (freq_band==0){time_cmd+=setFrequencyBand(physicalType); }
 	/*now set the spread factor*/
 if ((physicalType==CN470)or(physicalType==KR920)or
     (physicalType==CN470PREQUEL)){
@@ -676,10 +676,10 @@ unsigned int LoRaE5Class::transferPacketWithConfirmed(char *buffer,
     if ((n < 0) || ((size_t)n >= sizeof(cmd))) { return 0U; }  /*If does not fit-> reject, never truncate */
     time_ret=at_send_check_response(cmd,"Wait ACK",timeout,NULL);
 	/*wait to Open reception Window*/
-	time_ret=+RXWIN1_DELAY;
+	time_ret+=RXWIN1_DELAY;
 	/*turn off module to optimize performance*/
 	delay(RXWIN1_DELAY);/**/
-	time_ret=+at_send_check_response(NULL,"Done",timeout,NULL);
+	time_ret+=at_send_check_response(NULL,"Done",timeout,NULL);
     return time_ret;
 }
 
@@ -699,11 +699,11 @@ unsigned int LoRaE5Class::transferPacketWithConfirmed(unsigned char *buffer,
     sprintf(cmd+strlen(cmd),"\"\r\n");//end of command
     time_ret=at_send_check_response(cmd,"Wait ACK",timeout,NULL);
     /*wait to Open reception Window*/
-	time_ret=+RXWIN1_DELAY;
+	time_ret+=RXWIN1_DELAY;
 	/*sleep the device if automode until new reception window*/
 	delay(RXWIN1_DELAY);
 	/*Awakes the device until new reception window*/
-	time_ret=+at_send_check_response(NULL,"Done",timeout,NULL);
+	time_ret+=at_send_check_response(NULL,"Done",timeout,NULL);
     return time_ret;
 }
 unsigned int LoRaE5Class::transferPacketWithConfirmed(unsigned char *buffer,
@@ -1101,16 +1101,16 @@ unsigned int LoRaE5Class::initP2PMode(unsigned short frequency,
     //set device in test mode
     cmd[0]='\0';//reset the string position
     sprintf(cmd, "AT+MODE=TEST\r\n");
-    time_cmd=+at_send_check_response(cmd,"TEST",DEFAULT_TIMEWAIT,NULL);
+    time_cmd+=at_send_check_response(cmd,"TEST",DEFAULT_TIMEWAIT,NULL);
     //set device test mode configuration
     cmd[0]='\0';//reset the string position
     sprintf(cmd, "AT+TEST=RFCFG,%d,%d,%d,%d,%d,%d\r\n", frequency,
             spreadingFactor, bandwidth, txPreamble, rxPreamble, power);
-    time_cmd=+at_send_check_response(cmd,AT_NO_ACK,DEFAULT_TIMEWAIT,NULL);
+    time_cmd+=at_send_check_response(cmd,AT_NO_ACK,DEFAULT_TIMEWAIT,NULL);
     //allow the reception of messages
     cmd[0]='\0';//reset the string position
     sprintf(cmd, "AT+TEST=RXLRPKT\r\n");
-    time_cmd=+at_send_check_response(cmd,"RXLRPKT",DEFAULT_TIMEWAIT,NULL);
+    time_cmd+=at_send_check_response(cmd,"RXLRPKT",DEFAULT_TIMEWAIT,NULL);
     return(time_cmd);
 }
 
@@ -1227,7 +1227,7 @@ float LoRaE5Class::getTransmissionPower(unsigned int payload_size, float tx_peri
   }
 
 unsigned int LoRaE5Class::Debug(_debug_level value){
-   unsigned int time_cmd;
+   unsigned int time_cmd=0;
    char val[8];
    if (value==lora_DEBUG){sprintf(val,"DEBUG");}
    if (value==lora_INFO){sprintf(val,"INFO");}
@@ -1238,7 +1238,7 @@ unsigned int LoRaE5Class::Debug(_debug_level value){
    //***********
    cmd[0]='\0';//reset the string position
    sprintf(cmd, "AT+LOG=%s\r\n",val);
-   time_cmd=+at_send_check_response(cmd,AT_NO_ACK,DEFAULT_TIMEWAIT,NULL);
+   time_cmd+=at_send_check_response(cmd,AT_NO_ACK,DEFAULT_TIMEWAIT,NULL);
    return(time_cmd);
 }         
 
