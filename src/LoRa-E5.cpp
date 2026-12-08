@@ -879,7 +879,7 @@ unsigned int LoRaE5Class::setConfirmedMessageRetryTime(unsigned char time) {
     cmd[0]='\0';
     cmd_resp_ack[0]='\0';
     sprintf(cmd, "AT+RETRY=%d\r\n", time);
-    sprintf(cmd_resp_ack, "+RETRY=%d\r\n", time);
+    (void)snprintf(cmd_resp_ack, sizeof(cmd_resp_ack), "+RETRY: %u", (unsigned int)time);
     time_ret=at_send_check_response(cmd,cmd_resp_ack,DEFAULT_TIMEWAIT,NULL);
     return time_ret;
 }
