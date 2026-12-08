@@ -45,7 +45,10 @@ bug fixes bump the patch number, backward-compatible API changes the minor numbe
 - `receivePacketP2PMode()` cleared its receive buffer with a `strncpy` and a
   `strlcpy` that did not do what their comments said; it now writes a single
   terminator. No change in behaviour. (#19)
-
+- `getReceiveWindowFirst()` sent `AT+RXWIN1TRY=<number>` built from the address
+  of the C library function `time()`, so the module received a random value.
+  It now sends the query form `AT+RXWIN1TRY`. (#20)
+  
 ### Added
 - Host test harness: the library builds on a PC against an Arduino stub and an
   in-process Wio-E5 simulator, with Unity tests (`make test`). (#7)
