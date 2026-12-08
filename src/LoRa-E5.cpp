@@ -886,8 +886,7 @@ unsigned int LoRaE5Class::setConfirmedMessageRetryTime(unsigned char time) {
 
 unsigned int LoRaE5Class::getReceiveWindowFirst(void) {
     unsigned int time_ret=0;
-    cmd[0]='\0';
-    sprintf(cmd, "AT+RXWIN1TRY=%d\r\n", time);
+    (void)snprintf(cmd, sizeof(cmd), "AT+RXWIN1TRY\r\n");
     time_ret=at_send_check_response(cmd,AT_NO_ACK,DEFAULT_TIMEWAIT,NULL);
     return time_ret;
 }
