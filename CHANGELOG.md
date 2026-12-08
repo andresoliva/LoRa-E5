@@ -50,6 +50,8 @@ bug fixes bump the patch number, backward-compatible API changes the minor numbe
   It now sends the query form `AT+RXWIN1TRY`. (#20)
 - `setConfirmedMessageRetryTime()` waited for "+RETRY=n" but the module answers
   "+RETRY: n", so it always reported failure. (#21)
+- `setOTAAJoin(FORCE)` sent a plain `AT+JOIN`, so an already-joined device never
+  re-joined. It now sends `AT+JOIN=FORCE`. (#22)
 
 ### Added
 - Host test harness: the library builds on a PC against an Arduino stub and an

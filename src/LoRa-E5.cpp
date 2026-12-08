@@ -1011,7 +1011,7 @@ unsigned int LoRaE5Class::setOTAAJoin(_otaa_join_cmd_t command,
         time_cmd=at_send_check_response(cmd,"+JOIN: Network joined",timeout,NULL);
         }
     else if (command == FORCE){
-        sprintf(cmd,"AT+JOIN\r\n");
+        (void)snprintf(cmd, sizeof(cmd), "AT+JOIN=FORCE\r\n");
         time_cmd=at_send_check_response(cmd,"+JOIN: Network joined",timeout,NULL);
        }
     else {
