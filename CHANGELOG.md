@@ -48,7 +48,9 @@ bug fixes bump the patch number, backward-compatible API changes the minor numbe
 - `getReceiveWindowFirst()` sent `AT+RXWIN1TRY=<number>` built from the address
   of the C library function `time()`, so the module received a random value.
   It now sends the query form `AT+RXWIN1TRY`. (#20)
-  
+- `setConfirmedMessageRetryTime()` waited for "+RETRY=n" but the module answers
+  "+RETRY: n", so it always reported failure. (#21)
+
 ### Added
 - Host test harness: the library builds on a PC against an Arduino stub and an
   in-process Wio-E5 simulator, with Unity tests (`make test`). (#7)
