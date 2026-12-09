@@ -1157,13 +1157,25 @@ short LoRaE5Class::receivePacketP2PMode(unsigned char *buffer, short length,
                                          short *rssi, unsigned int timeout) {
     char *ptr;
     short number;
-    unsigned int time_ret=0;
-    char ch;
-    //clean reception buffer after starting with reception:
+    size_t index = 0U;
+    const unsigned long startMillis = millis();
     recv_buf[0] = '\0';
-    /*clean the serial port before issuing the command*/
-    while (SerialLoRa.available() > 0){ ch = SerialLoRa.read();}//clean the read buffer
-    /*parse the content of the rx message to get information*/
+    /*read until a complete "+TEST: RX \"...\"" line arrives or the timeout passes*/
+    while ((millis() - startMillis) < timeout) {
+        if (SerialLoRa.available() > 0) {
+            const int c = SerialLoRa.read();
+            if (index < (sizeof(recv_buf) - 1U)) {
+                recv_buf[index] = (char)c;
+                index++;
+                recv_buf[index] = '\0';
+            }
+            ptr = strstr(recv_buf, "RX \"");
+            if ((ptr != NULL) && (strchr(ptr + 4, '"') != NULL)) { break; }  /* payload complete */
+        }
+        else {
+            delay(1);
+        }
+    }
     ptr = strstr(recv_buf, "LEN");
     if (ptr)
         number = atoi(ptr + 4);
@@ -1181,6 +1193,9 @@ short LoRaE5Class::receivePacketP2PMode(unsigned char *buffer, short length,
     ptr = strstr(recv_buf, "RX \"");
     if (ptr) {
         ptr += 4;
+        const char *end = strchr(ptr, '"');
+        const short available = (end != NULL) ? (short)((end - ptr) / 2) : 0;
+        if (number > available) { number = available; }  /* never read past the payload */
         for (short i = 0; i < number; i++) {
             char temp[3]      = {0};
             unsigned char tmp = '?', result = 0;
