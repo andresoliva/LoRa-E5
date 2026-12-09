@@ -66,6 +66,8 @@ bug fixes bump the patch number, backward-compatible API changes the minor numbe
   `FREQBAND_last`, `baud_rate_set` and the command buffers uninitialised, so
   `readbitRate()` returned garbage before `init()`. All members now start
   with defined values. (#26)
+- `setSpreadFactor()` did not count the time of the frequency band command it
+  sends when no band was set yet. (#59)
 
 ### Added
 - Host test harness: the library builds on a PC against an Arduino stub and an

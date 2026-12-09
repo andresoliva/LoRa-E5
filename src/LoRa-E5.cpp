@@ -507,11 +507,13 @@ if(DR!=DRNONE){
     #ifdef COMMAND_PRINT_TO_USER
      SerialUSB.print("\r\nSetting Data Rate according to Spread factor (SF), BandWidth (BW) and LoRaWAN Standard Band Plan selected");
     #endif 
-    time_cmd=setDataRate(DR,UNINIT); /*Set only DR.*/
-	if (time_cmd>0){
+    const unsigned int dr_time = setDataRate(DR,UNINIT); /*Set only DR.*/
+	if (dr_time>0U){
 		BW_last=BW;
 		SF_last=SF;
+		time_cmd += dr_time;
 	}
+	else { time_cmd = 0U; }  /* data rate not set: report failure */
 	SF_BW_to_bitrate_txhead_time(SF,BW); /*update the variables values*/
    }
 else{
