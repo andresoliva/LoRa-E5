@@ -52,6 +52,10 @@ bug fixes bump the patch number, backward-compatible API changes the minor numbe
   "+RETRY: n", so it always reported failure. (#21)
 - `setOTAAJoin(FORCE)` sent a plain `AT+JOIN`, so an already-joined device never
   re-joined. It now sends `AT+JOIN=FORCE`. (#22)
+- `transferPacketP2PMode(char*)` sent `AT+TXLRSTR` without the `TEST=` prefix,
+  so P2P text was never transmitted, and it wrote past the command buffer for
+  long texts. It now sends `AT+TEST=TXLRSTR,"<text>"` and rejects texts that
+  do not fit (return 0). (#23)
 
 ### Added
 - Host test harness: the library builds on a PC against an Arduino stub and an
