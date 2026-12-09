@@ -1121,8 +1121,8 @@ unsigned int LoRaE5Class::transferPacketP2PMode(char *buffer) {
      sprintf(cmd,"\r\nSending %i characters to a another LoRa End Node",(int)length);
      SerialUSB.print(cmd);
     #endif
-    cmd[0]='\0';//reset the string
-    sprintf(cmd,"AT+TXLRSTR=\"%s\"\r\n",buffer);
+    const int n = snprintf(cmd, sizeof(cmd), "AT+TEST=TXLRSTR,\"%s\"\r\n", buffer);
+    if ((n < 0) || ((size_t)n >= sizeof(cmd))) { return 0U; }  /* does not fit: reject, never truncate */
     time_ret=at_send_check_response(cmd,"Done",DEFAULT_TIMEWAIT,NULL);
     return time_ret;
 }
