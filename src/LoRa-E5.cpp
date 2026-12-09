@@ -40,13 +40,19 @@ static const char *const physTypeStr[] = { "EU434", "EU868", "US915", "US915HYBR
                               "CN470PREQUEL", "STE920",  "IN865", "RU864" };
 static_assert(sizeof(physTypeStr) / sizeof(physTypeStr[0]) == UNDEF,
               "physTypeStr must have one name per _physical_type_t value");
-LoRaE5Class::LoRaE5Class(void) {
+LoRaE5Class::LoRaE5Class(void)
+        : baud_rate_set(BR_9600), bitRate(0U), txHead_time(0.0f),
+          SF_last(SFX), BW_last(BWX), FREQBAND_last(UNINIT),
+          recv_buf(), cmd(), cmd_resp_ack() {
     lowpower_auto=false; /*LowPower Autoonmode disabled by defaukt*/
     adaptative_DR=true; /*Adatpative data rate. is true by default in the module*/
 	txPower=14;//14 is default set up
 	freq_band=0;
 	uart_tx=0;
 	uart_rx=0;
+    #ifdef COMMAND_PRINT_TIME_MEASURE
+    (void)memset(cmd_time, 0, sizeof(cmd_time));
+    #endif
 }
 /*SERIAL CUSTOM MODE
 link: https://forum.arduino.cc/t/third-serial-on-nano-33-ble-can-be-software/929047/10  */
