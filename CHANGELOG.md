@@ -59,6 +59,9 @@ bug fixes bump the patch number, backward-compatible API changes the minor numbe
 - `getTransmissionPower()` used an uninitialised value for bands below 800 MHz
   and for power levels it has no measurement for, so it returned garbage. It
   now returns -1.0 in those cases. (#24)
+- `setClassType()` with a value other than `CLASS_A` or `CLASS_C` sent
+  `AT+CLASS=` with an uninitialised letter. It now returns 0 without sending
+  anything. (#25)
 
 ### Added
 - Host test harness: the library builds on a PC against an Arduino stub and an
