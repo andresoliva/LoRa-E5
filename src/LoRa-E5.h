@@ -76,6 +76,8 @@ of the transmission times. In this way, you can compare the times changes due to
 #define RXWIN1_DELAY  1000  //DO NOT CHANGE: milliseconds to wait after a transmition is being made in order to open RXWIN1 for reception
 #define RXWIN2_DELAY  2000  //DO NOT CHANGE: milliseconds to wait after a transmition is being made in order to open RXWIN1 for reception
 
+#define TXPOWER_NO_MEASSURE  -1.0f //Indicates that no Tx power can be estimated
+
 enum _deviceID{
    DevAddr=0,
    DevEui,
