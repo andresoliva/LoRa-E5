@@ -68,6 +68,10 @@ bug fixes bump the patch number, backward-compatible API changes the minor numbe
   with defined values. (#26)
 - `setSpreadFactor()` did not count the time of the frequency band command it
   sends when no band was set yet. (#59)
+- `receivePacketP2PMode()` emptied the UART before parsing, so it discarded
+  the packet it was meant to read and always returned 0, and it ignored its
+  `timeout`. It now waits up to `timeout` ms for a packet, and never reads
+  past the received payload when `LEN` is larger. (#61)
 
 ### Added
 - Host test harness: the library builds on a PC against an Arduino stub and an
