@@ -968,6 +968,7 @@ unsigned int LoRaE5Class::setClassType(_class_type_t type) {
               #ifdef COMMAND_PRINT_TO_USER
                SerialUSB.print( "\r\nInvalid value for setClassType");
               #endif 
+              return 0U;  /* invalid type: send nothing */
              } 
           }    
     sprintf(cmd, "AT+CLASS=%c\r\n", class_X);
