@@ -62,6 +62,10 @@ bug fixes bump the patch number, backward-compatible API changes the minor numbe
 - `setClassType()` with a value other than `CLASS_A` or `CLASS_C` sent
   `AT+CLASS=` with an uninitialised letter. It now returns 0 without sending
   anything. (#25)
+- The constructor left `bitRate`, `txHead_time`, `SF_last`, `BW_last`,
+  `FREQBAND_last`, `baud_rate_set` and the command buffers uninitialised, so
+  `readbitRate()` returned garbage before `init()`. All members now start
+  with defined values. (#26)
 
 ### Added
 - Host test harness: the library builds on a PC against an Arduino stub and an
