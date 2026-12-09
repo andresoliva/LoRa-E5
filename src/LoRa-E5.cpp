@@ -1202,7 +1202,8 @@ float LoRaE5Class::getTransmissionTime(unsigned int payload_size){
   }
 /********************************************************************************/  
 float LoRaE5Class::getTransmissionPower(unsigned int payload_size, float tx_period_s){
-  float tx_power_consumption,tx_time,rx_time;
+  float tx_power_consumption=TXPOWER_NO_MEASSURE;  /* -1: no measured value for this band or power */
+  float tx_time,rx_time;
   /*Get the power used*/
   if (freq_band>800){
     if (txPower==16)              {tx_power_consumption=TXPOWER_16dBm_mA;}
@@ -1215,6 +1216,7 @@ float LoRaE5Class::getTransmissionPower(unsigned int payload_size, float tx_peri
 	if (txPower== 2)              {tx_power_consumption=TXPOWER_02dBm_mA;}
 	if (txPower== 0)              {tx_power_consumption=TXPOWER_00dBm_mA;}
     }
+  if (tx_power_consumption < 0.0f) { return TXPOWER_NO_MEASSURE; }
     /*Get the Tx time in ms*/
      tx_time=getTransmissionTime(payload_size);
 	 /*Stimate rx timein ms*/
