@@ -72,7 +72,8 @@ bug fixes bump the patch number, backward-compatible API changes the minor numbe
   the packet it was meant to read and always returned 0, and it ignored its
   `timeout`. It now waits up to `timeout` ms for a packet, and never reads
   past the received payload when `LEN` is larger. (#61)
-
+- The `basic_debug` example did not compile ("#endif without #if"): an
+  `#ifdef` shared a line with `{`. (#34)
 ### Added
 - Host test harness: the library builds on a PC against an Arduino stub and an
   in-process Wio-E5 simulator, with Unity tests (`make test`). (#7)

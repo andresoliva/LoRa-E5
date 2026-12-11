@@ -76,7 +76,8 @@ void setup(void){
   #endif
   /*Enters in a while Loop until the join process is completed*/ 
   while(lora.setOTAAJoin(JOIN, 10000)==0)//will attempt to join network until the ends of time. https://www.thethingsnetwork.org/docs/lorawan/message-types/
-   {#ifdef PRINT_TO_USER 
+   {
+  #ifdef PRINT_TO_USER 
   Serial.print("\r\nCurrent DevEui: ");/*to print the obtained characters*/
   Serial.print(char_temp);/*to print the obtained characters*/
   #endif
